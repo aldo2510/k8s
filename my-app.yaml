@@ -1,0 +1,13 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: my-app
+  description: Aplicación de prueba desplegada en AKS
+  annotations:
+    backstage.io/kubernetes-id: my-app                      # ← debe coincidir con la label del pod
+    backstage.io/kubernetes-namespace: production           # ← namespace donde están los pods
+    backstage.io/kubernetes-cluster: aks-backstage-lab     # ← nombre del cluster en app-config.yaml
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/platform-team
